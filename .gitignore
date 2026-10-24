@@ -1,2 +1,7 @@
 # Виртуальное окружение
 .venv/
+
+__pycache__/
+*.py[cod]
+.DS_Store
+*.pt
