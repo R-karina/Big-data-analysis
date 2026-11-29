@@ -1,0 +1,11 @@
+
+path: datasets/smoke_fire/source/Fire-and-Smoke-Detection-Dataset/dataset
+
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 2
+names:
+  0: Fire
+  1: Smoke
