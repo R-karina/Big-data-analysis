@@ -1,5 +1,6 @@
 from pathlib import Path
 from ultralytics import YOLO
+import random
 
 # Определяем корневую папку проекта
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -19,8 +20,11 @@ image_paths = []
 for extension in ("*.png", "*.jpg", "*.jpeg"):
     image_paths.extend(TEST_IMAGES.glob(extension))
 
-# Сортируем список и выбираем первые пять изображений
-image_paths = sorted(image_paths)[:5]
+# Сортируем список и выбираем random пять изображений
+image_paths = random.sample(
+    image_paths,
+    min(5, len(image_paths))
+)
 
 if not image_paths:
     print("Тестовые изображения не найдены.")

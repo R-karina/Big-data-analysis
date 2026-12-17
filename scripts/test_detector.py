@@ -9,7 +9,7 @@ from src.capture.video_source import VideoSource
 from src.capture.fps_meter import FPSMeter
 from src.inference.detector import Detector
 
-video_path = Root_DIR / "data" / "видеопоток_1.mp4"
+video_path = Root_DIR / "data" / "222.mp4"
 
 video = VideoSource(str(video_path))
 fps_meter = FPSMeter()
@@ -29,7 +29,7 @@ try:
 
             label = f"{detection.class_name}: {detection.confidence:.2f}"
 
-            cv2.putText(frame, label, (detection.x1, max(detection.y1 - 10, 20)), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+            cv2.putText(frame, label, (detection.x1, max(detection.y1 - 10, 20)), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 3)
 
         cv2.putText(frame, f"FPS: {fps:.2f}", (20,40), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 0, 255), 2)
 

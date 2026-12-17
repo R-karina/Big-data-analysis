@@ -35,3 +35,13 @@ def test_point_outside_polygon():
     ]
 
     assert point_in_polygon((150, 50), polygon) is False
+
+def test_bottom_center_with_dict():
+    track = {
+        "x1": 100,
+        "y1": 50,
+        "x2": 180,
+        "y2": 250
+    }
+
+    assert bottom_center(track) == (140, 250)

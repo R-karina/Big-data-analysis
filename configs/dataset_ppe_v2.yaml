@@ -1,0 +1,10 @@
+path: datasets/ppe_v2
+
+train: images/train
+val: images/val
+
+nc: 3
+names:
+  0: Person
+  1: Hardhat
+  2: Safety vest

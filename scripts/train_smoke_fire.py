@@ -11,7 +11,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 BASE_MODEL = ROOT_DIR / "yolo11n.pt"
 
 # Конфигурация датасета огня и дыма
-DATASET_YAML = ROOT_DIR / "configs" / "smoke_fire.yaml"
+DATASET_YAML = ROOT_DIR / "configs" / "smoke_fire_small.yaml"
 
 # Папка для результатов обучения
 PROJECT_DIR = ROOT_DIR / "runs"
@@ -42,12 +42,12 @@ def main():
     # Запускаем обучение
     model.train(
         data=str(DATASET_YAML),
-        epochs=20,
+        epochs=5,
         imgsz=640,
         batch=8,
         workers=0,
         project=str(PROJECT_DIR),
-        name="smoke_fire_experiment",
+        name="smoke_fire_small_experiment",
         plots=True,
         seed=42
     )

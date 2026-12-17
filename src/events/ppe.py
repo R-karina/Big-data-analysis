@@ -84,18 +84,26 @@ class PPEEventEngine:
     def __init__(
         self,
         min_person_height: int = 120,
-        min_frames: int = 5
+        min_frames: int = 5,
+        helmet_confidence_threshold: float = 0.50,
+        vest_confidence_threshold: float = 0.70
     ):
         self.min_person_height = min_person_height
 
-        # Отдельное временное подтверждение для каждого нарушения
+        # Минимальная уверенность обнаружения каски
+        self.helmet_confidence_threshold = helmet_confidence_threshold
+
+        # Более строгий порог для обнаружения жилета
+        self.vest_confidence_threshold = vest_confidence_threshold
+
+        # Временное подтверждение нарушений
         self.helmet_temporal = TemporalConfirmer(min_frames)
         self.vest_temporal = TemporalConfirmer(min_frames)
 
         # Запоминаем уже сформированные события
         self.reported_helmet = set()
         self.reported_vest = set()
-
+        
     def update(self, tracks: list[dict]) -> list[dict]:
         """
         Анализирует объекты текущего кадра.
@@ -110,14 +118,23 @@ class PPEEventEngine:
         for track in tracks:
             class_name = track["class_name"].strip().lower()
 
+            confidence = track["confidence"]
+
+            # Добавляем человека
             if class_name == "person":
                 persons.append(track)
 
+            # Добавляем каску, если уверенность достаточная
             elif class_name in ("hardhat", "helmet"):
-                helmets.append(track)
+                if confidence >= self.helmet_confidence_threshold:
+                    helmets.append(track)
 
+            # Добавляем жилет только при высокой уверенности
             elif class_name in ("safety vest", "vest"):
-                vests.append(track)
+                if confidence >= self.vest_confidence_threshold:
+                    vests.append(track)
+
+
 
         missing_helmet_ids = []
         missing_vest_ids = []

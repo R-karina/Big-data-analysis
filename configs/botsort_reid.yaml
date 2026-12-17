@@ -1,0 +1,22 @@
+tracker_type: botsort
+
+# Пороги обнаружения и сопоставления объектов
+track_high_thresh: 0.25
+track_low_thresh: 0.1
+new_track_thresh: 0.25
+
+# Время хранения потерянного объекта
+track_buffer: 120
+
+# Параметры сопоставления
+match_thresh: 0.8
+fuse_score: True
+
+# Компенсация движения камеры
+gmc_method: none
+
+# Настройки повторной идентификации
+proximity_thresh: 0.7
+appearance_thresh: 0.8
+with_reid: True
+model: auto
