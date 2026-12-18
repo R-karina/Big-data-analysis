@@ -10,7 +10,7 @@ from src.events.temporal import TemporalConfirm
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
 MODEL_PATH = (
-    ROOT_DIR / "runs" / "smoke_fire_small_experiment-3"
+    ROOT_DIR / "runs" / "smoke_fire_v2"
     / "weights" / "best.pt"
 )
 
